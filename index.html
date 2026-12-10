@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2148d5">
 <title>다섯 장 | 숫자 카드 게임</title>
 <meta name="description" content="친구들과 숫자 카드를 뽑고 정해진 순서대로 계산하는 게임입니다.">
@@ -104,6 +104,18 @@ body.completed .player,body.completed .player.active{padding:16px 4px}body.compl
 @media(prefers-reduced-motion:reduce){.rank-glint,.rank-glint:after{animation:none!important}}
 
 .game-head{align-items:center}.game-controls{display:flex;align-items:center;justify-content:flex-end;gap:12px}.round-tag{background:transparent;border:0;color:var(--cream);padding:0;font-size:14px}.exit-button{min-height:44px;padding:8px 16px;border:1px solid var(--cream);border-radius:8px;background:transparent;color:var(--cream);font-weight:700}.exit-button:hover{background:var(--tone-5)}.exit-button:disabled{cursor:wait;background:var(--disabled-bg);color:var(--disabled-ink);border-color:var(--disabled-ink)}.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}#exit-dialog{width:min(440px,calc(100% - 32px));border:2px solid var(--ink);border-radius:12px;padding:24px;background:var(--paper);color:var(--ink);box-shadow:6px 8px 0 var(--tone-3)}#exit-dialog::backdrop{background:var(--tone-25)}#exit-dialog h2{font-size:24px;letter-spacing:-.04em;margin:0 0 12px}#exit-dialog p{font-size:15px;line-height:1.55;margin:0 0 20px}.dialog-actions{display:flex;gap:12px;flex-wrap:wrap}.dialog-actions .btn{flex:1;min-width:140px}.dialog-actions .ghost{border-color:var(--ink);color:var(--ink)}#exit-dialog button:focus-visible{outline-color:var(--blue)}
+
+.pager{display:flex;align-items:center;justify-content:center;gap:12px}.pager[hidden],.player[hidden],.name-row[hidden],.waiting-label[hidden]{display:none!important}.pager button,.compact-link{min-height:40px;padding:4px 12px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);font-weight:700}.pager button:disabled{cursor:not-allowed;background:var(--disabled-bg);color:var(--disabled-ink);border-color:var(--disabled-ink)}.pager span{font-size:12px;font-weight:700}#score-full,#show-preview{display:none}#full-scores-dialog,#preview-dialog{width:min(560px,calc(100% - 24px));max-height:calc(100dvh - 24px);overflow:auto;border:2px solid var(--ink);border-radius:12px;padding:20px;background:var(--paper);color:var(--ink)}#full-scores-dialog::backdrop,#preview-dialog::backdrop{background:var(--tone-25)}#full-scores-list p{overflow-wrap:anywhere}#preview-dialog .table-preview{display:flex;min-height:0}#preview-dialog button,#full-scores-dialog button{margin-top:12px}
+@media(max-width:700px){
+ body:not(.playing) .top-inner{min-height:38px}.top-meta,.setup-caption{display:none}.wordmark{font-size:22px}.setup-stage{padding:4px 8px;gap:0}.setup-panel{padding:8px}.setup-roster h1{font-size:19px;margin:0 0 4px}.name-row{margin-bottom:4px}.name-row input,.remove-person{height:40px}.add-person{min-height:40px}.operation-settings{margin-top:0;padding-top:4px}.operation-settings legend{font-size:16px}.operation-help{margin-bottom:4px}.operation-grid select{height:40px}.operation-preview{margin-top:4px}.setup-action{margin-top:4px}.setup-action .btn{min-height:44px}.table-preview{display:none}.rules{display:inline-block;margin:0 0 0 4px;border:0}.rules summary{min-height:40px;padding:12px 4px}.rules[open]{position:fixed;z-index:5;inset:5%;overflow:auto;background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:12px}.rules[open] summary{min-height:44px}#show-preview,#score-full{display:inline-block}.setup-panel>.compact-link{margin-top:4px}.pager button,.compact-link{min-height:36px}
+ body.playing .page{height:100dvh;padding:4px 8px calc(4px + env(safe-area-inset-bottom));overflow:clip}body.playing #game{height:100%;min-height:0;display:flex;flex-direction:column}.game-head{flex:0 0 auto;padding:0 0 4px}.exit-button{min-height:38px;padding:4px 12px}.game-grid{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:6px}.game-grid>div{min-height:0}.turn-panel{height:100%;min-height:0;padding:8px;display:grid;grid-template-columns:minmax(92px, .65fr) minmax(0,1.35fr);grid-template-rows:auto minmax(0,1fr);gap:4px 8px}.turn-top{grid-column:1 / -1;gap:4px}.turn-top h2{font-size:clamp(17px,4.8vw,22px);line-height:1.1;margin:0;max-height:2.2em;overflow:hidden}.turn-note{font-size:12px;line-height:1.2;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.badge{font-size:10px;padding:4px}.card-area{grid-column:1;grid-row:2;padding:0;min-height:0}.card{width:auto;height:min(100%,150px);max-width:100%;aspect-ratio:2.5 / 3.4;padding:6px}.card .corner{font-size:9px}.card .number{font-size:clamp(50px,12vh,85px)}.card.back .number,.card.negative .number{font-size:clamp(40px,9vh,66px)}.turn-actions{grid-column:2;grid-row:2;align-self:center;gap:6px}.turn-actions .hint{font-size:12px;line-height:1.25;max-height:4em;overflow:hidden}.turn-actions .btn{min-width:0;min-height:44px;padding:8px}.game-grid aside{height:100%;min-height:0;padding:8px;align-self:stretch;display:flex;flex-direction:column}.score-head{padding-bottom:4px;align-items:center;gap:4px}.score-head h2{font-size:17px}.score-head span{display:none}.score-head .compact-link{margin-left:auto}.score-legend{display:none}#score-list{flex:1;min-height:0;justify-content:space-evenly}.player,.player.active,body.completed .player{padding:3px 2px;gap:6px;grid-template-columns:46px minmax(0,1fr)}.race-rank{width:44px;height:52px}.race-rank:not(.illustrated){width:32px;height:32px;margin:6px}.rank-number{font-size:18px}.player-name{font-size:13px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}.race-turn{font-size:10px}.player-score,body.completed .player-score{font-size:18px}.race-track{height:6px;margin:3px 0}.race-hand{min-height:20px}.race-card{width:20px;height:21px;font-size:10px}.player-details{font-size:10px;line-height:1.2;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.waiting-label{display:none}#score-pager{flex:0 0 auto;gap:8px}#score-pager button{min-height:36px}.result-box,body.completed .result-box{padding:10px;min-height:0}.result-box h2,body.completed .result-box h2{font-size:clamp(20px,6vw,28px);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:4px 0}.result-box p{font-size:12px}.result-actions{margin-top:6px;gap:4px}.result-actions .btn{min-height:40px;font-size:12px;padding:4px;min-width:0}.game-grid>div:has(#results:not(.hidden)){display:flex;flex-direction:column;justify-content:center}body.completed .game-grid{align-items:stretch}body.completed .game-grid>div,body.completed .game-grid aside{align-self:stretch}
+}
+@media(orientation:landscape) and (max-height:500px) and (min-width:520px){
+ body:not(.playing) .top-inner{min-height:34px}.setup-stage{padding:4px 8px;grid-template-columns:1fr}.setup-panel{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;padding:8px}.setup-roster h1{font-size:18px;margin:0 0 4px}.setup-caption,.table-preview{display:none}.operation-settings{margin:0;padding:0;border:0}.operation-help{margin:0 0 4px}.operation-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.operation-grid select{height:36px}.setup-action{grid-column:1 / -1;margin:0}.setup-action .btn{min-height:40px}.rules{margin:0}.rules[open]{position:fixed;z-index:5;inset:5%;overflow:auto;background:var(--paper);padding:12px}#show-preview,#score-full{display:inline-block}
+ body.playing .page{height:100dvh;padding:4px 8px;overflow:clip}body.playing #game{height:100%;min-height:0;display:flex;flex-direction:column}.game-head{padding-bottom:4px}.exit-button{min-height:36px}.game-grid{flex:1;min-height:0;grid-template-columns:minmax(0,1.2fr) minmax(230px,1fr);grid-template-rows:minmax(0,1fr);gap:6px}.game-grid>div{min-height:0}.turn-panel{height:100%;min-height:0;grid-template-columns:minmax(80px,.65fr) minmax(0,1.35fr);padding:8px}.card-area{align-self:stretch}.card{height:auto;width:clamp(82px,14vw,120px);max-height:100%}.game-grid aside{height:100%;min-height:0;display:flex;flex-direction:column;padding:8px;align-self:stretch}.score-head{padding-bottom:4px}.score-head h2{font-size:17px}.score-head span,.score-legend{display:none}#score-full{margin-left:auto}#score-list{flex:1;min-height:0;justify-content:center}.player,.player.active,body.completed .player{padding:4px;grid-template-columns:46px minmax(0,1fr)}.race-rank{width:44px;height:52px}.race-rank:not(.illustrated){width:32px;height:32px;margin:6px}.rank-number{font-size:18px}.race-track{margin:4px 0;height:7px}.race-card{height:22px;width:20px}.race-hand{min-height:22px}.player-details{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.waiting-label{display:none}#score-pager button{min-height:36px}.result-box,body.completed .result-box{min-height:0;padding:12px}.result-box h2,body.completed .result-box h2{font-size:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:4px 0}.result-actions{margin-top:6px}.result-actions .btn{min-height:40px;padding:4px;font-size:12px}.game-grid>div:has(#results:not(.hidden)){display:flex;flex-direction:column;justify-content:center}body.completed .game-grid{align-items:stretch}body.completed .game-grid>div,body.completed .game-grid aside{align-self:stretch}
+}
+
+@media(max-width:700px),(orientation:landscape) and (max-height:500px){body.playing .page{padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:calc(4px + env(safe-area-inset-bottom));padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}body:not(.playing) .top{padding-top:env(safe-area-inset-top)}}
 </style>
 </head>
 <body>
@@ -111,10 +123,10 @@ body.completed .player,body.completed .player.active{padding:16px 4px}body.compl
 <main class="wrap page">
 <section id="setup" class="setup-stage">
 <form class="setup-panel" id="setup-form">
- <div class="setup-roster"><h1>함께할 사람</h1><p class="setup-caption">입력한 순서대로 한 장씩 뽑아요. 2명 이상</p><noscript>게임을 시작하려면 브라우저에서 자바스크립트를 켜주세요.</noscript><div id="name-list"></div><button type="button" class="add-person" id="add-person">＋ 참가자 추가</button></div>
+ <div class="setup-roster"><h1>함께할 사람</h1><p class="setup-caption">입력한 순서대로 한 장씩 뽑아요. 2명 이상</p><noscript>게임을 시작하려면 브라우저에서 자바스크립트를 켜주세요.</noscript><div id="name-list"></div><nav id="roster-pager" class="pager" aria-label="참가자 입력 페이지"><button type="button" id="roster-prev" aria-label="이전 참가자">이전</button><span id="roster-page-label" aria-live="polite"></span><button type="button" id="roster-next" aria-label="다음 참가자">다음</button></nav><button type="button" class="add-person" id="add-person">＋ 참가자 추가</button></div>
  <fieldset class="operation-settings"><legend>연산 순서</legend><p id="operation-help" class="operation-help">각 연산을 한 번씩 사용해요. 이미 선택된 연산을 고르면 두 순서가 서로 바뀝니다.</p><div class="operation-grid"><div><label for="op-1">1번째</label><select id="op-1" aria-describedby="operation-help"><option value="−" selected>− 빼기</option><option value="×">× 곱하기</option><option value="+">+ 더하기</option><option value="÷">÷ 나누기</option></select></div><div><label for="op-2">2번째</label><select id="op-2" aria-describedby="operation-help"><option value="−">− 빼기</option><option value="×" selected>× 곱하기</option><option value="+">+ 더하기</option><option value="÷">÷ 나누기</option></select></div><div><label for="op-3">3번째</label><select id="op-3" aria-describedby="operation-help"><option value="−">− 빼기</option><option value="×">× 곱하기</option><option value="+" selected>+ 더하기</option><option value="÷">÷ 나누기</option></select></div><div><label for="op-4">4번째</label><select id="op-4" aria-describedby="operation-help"><option value="−">− 빼기</option><option value="×">× 곱하기</option><option value="+">+ 더하기</option><option value="÷" selected>÷ 나누기</option></select></div></div><p class="operation-preview" id="operation-preview" aria-live="polite"></p><p id="operation-announcement" class="operation-announcement" role="status"></p></fieldset>
  <div class="setup-action"><div class="error" id="error" role="alert"></div><button class="btn full" type="submit"><span>게임 시작하기</span></button></div>
- <details class="rules"><summary>게임 방법 보기</summary><div class="rules-body"><p>한 사람씩 돌아가며 다섯 장을 뽑아요. 매번 1부터 9까지의 숫자 크기를 같은 확률로 뽑고, 별도로 1/3 확률로 음수, 2/3 확률로 양수가 돼요. 각 추첨은 독립적이며 같은 숫자가 다시 나올 수 있어요.</p><p>선택한 연산 순서를 첫 숫자부터 차례로 적용해요. 예를 들어 빼기 다음 곱하기라면 8 − 3 × 2는 (8 − 3) × 2 = 10이에요.</p><p>다섯 장을 모두 뽑으면 최종 점수가 가장 높은 사람이 이겨요. 최고 점수가 같으면 공동 우승이에요.</p></div></details>
+ <button type="button" id="show-preview" class="compact-link">예시 보기</button><details class="rules"><summary>게임 방법 보기</summary><div class="rules-body"><p>한 사람씩 돌아가며 다섯 장을 뽑아요. 매번 1부터 9까지의 숫자 크기를 같은 확률로 뽑고, 별도로 1/3 확률로 음수, 2/3 확률로 양수가 돼요. 각 추첨은 독립적이며 같은 숫자가 다시 나올 수 있어요.</p><p>선택한 연산 순서를 첫 숫자부터 차례로 적용해요. 예를 들어 빼기 다음 곱하기라면 8 − 3 × 2는 (8 − 3) × 2 = 10이에요.</p><p>다섯 장을 모두 뽑으면 최종 점수가 가장 높은 사람이 이겨요. 최고 점수가 같으면 공동 우승이에요.</p></div></details>
 </form>
 <aside class="table-preview" aria-label="게임 예시">
  <div class="preview-heading"><h2>다섯 장 미리보기</h2><p>선택한 순서로 이 카드의 점수를 계산해요.</p></div>
@@ -124,9 +136,9 @@ body.completed .player,body.completed .player.active{padding:16px 4px}body.compl
  <div class="sample-result"><div><span>위 카드는 예시예요</span><strong id="sample-equation"></strong></div><div class="sample-score"><span>예시 점수</span><strong id="sample-score"></strong></div></div>
 </aside>
 </section>
-<section id="game" class="hidden"><div class="game-head"><div><h1 id="game-title">한 장씩 돌아가며.</h1></div><div class="game-controls" id="game-controls"><span class="round-tag" id="round-tag">1 / 5 라운드</span><button type="button" id="exit-game" class="exit-button" aria-describedby="exit-hint">게임 종료</button><span id="exit-hint" class="visually-hidden">카드 공개 중에는 종료 버튼이 잠시 비활성화됩니다.</span></div></div><div class="game-grid"><div><div class="turn-panel" id="turn-panel"><div class="turn-top"><div><div id="turn-label" hidden>차례</div><h2 id="turn-name"></h2><p class="turn-note" id="turn-note"></p></div><div class="badge" id="card-count"></div></div><div class="card-area"><div class="card back" id="card"><div class="corner">다섯 장</div><div class="number" id="card-number">?</div><div class="corner bottom">다섯 장</div></div></div><div class="turn-actions"><div class="hint" id="turn-hint">버튼을 눌러 숫자를 뽑아주세요.</div><button class="btn alt" id="draw-button" type="button">카드 뽑기</button><button class="btn alt hidden" id="next-button" type="button">다음 차례로</button></div></div><div id="results" class="hidden"><div class="result-box"><h2 id="winner"></h2><p id="winner-score"></p></div><div class="result-actions"><button class="btn" id="replay" type="button">같은 사람들과 다시 하기</button><button class="btn ghost" id="edit" type="button">참가자·연산 순서 수정하기</button></div></div></div><aside aria-label="참가자 점수"><div class="score-head"><h2 id="score-title">실시간 순위</h2><span id="score-subtitle">점수 높은 순</span></div><div id="score-list" aria-live="polite"></div><p class="score-legend">가운데 선은 0점이에요. 분수는 정확한 값으로 표시해요.</p></aside></div></section>
+<section id="game" class="hidden"><div class="game-head"><div><h1 id="game-title">한 장씩 돌아가며.</h1></div><div class="game-controls" id="game-controls"><span class="round-tag" id="round-tag">1 / 5 라운드</span><button type="button" id="exit-game" class="exit-button" aria-describedby="exit-hint">게임 종료</button><span id="exit-hint" class="visually-hidden">카드 공개 중에는 종료 버튼이 잠시 비활성화됩니다.</span></div></div><div class="game-grid"><div><div class="turn-panel" id="turn-panel"><div class="turn-top"><div><div id="turn-label" hidden>차례</div><h2 id="turn-name"></h2><p class="turn-note" id="turn-note"></p></div><div class="badge" id="card-count"></div></div><div class="card-area"><div class="card back" id="card"><div class="corner">다섯 장</div><div class="number" id="card-number">?</div><div class="corner bottom">다섯 장</div></div></div><div class="turn-actions"><div class="hint" id="turn-hint">버튼을 눌러 숫자를 뽑아주세요.</div><button class="btn alt" id="draw-button" type="button">카드 뽑기</button><button class="btn alt hidden" id="next-button" type="button">다음 차례로</button></div></div><div id="results" class="hidden"><div class="result-box"><h2 id="winner"></h2><p id="winner-score"></p></div><div class="result-actions"><button class="btn" id="replay" type="button">같은 사람들과 다시 하기</button><button class="btn ghost" id="edit" type="button">참가자·연산 순서 수정하기</button></div></div></div><aside aria-label="참가자 점수"><div class="score-head"><h2 id="score-title">실시간 순위</h2><span id="score-subtitle">점수 높은 순</span><button type="button" id="score-full" class="compact-link">전체 보기</button></div><div id="score-list" aria-live="polite"></div><nav id="score-pager" class="pager" aria-label="순위 페이지"><button type="button" id="score-prev" aria-label="이전 순위">이전</button><span id="score-page-label" aria-live="polite"></span><button type="button" id="score-next" aria-label="다음 순위">다음</button></nav><p class="score-legend">가운데 선은 0점이에요. 분수는 정확한 값으로 표시해요.</p></aside></div></section>
 
-<dialog id="exit-dialog" aria-labelledby="exit-title" aria-describedby="exit-description"><h2 id="exit-title">게임을 종료할까요?</h2><p id="exit-description">진행 중인 게임을 끝내고 참가자 설정으로 돌아갑니다. 현재 점수는 사라지고 이름과 연산 순서는 유지돼요.</p><div class="dialog-actions"><button type="button" id="continue-game" class="btn">계속 플레이</button><button type="button" id="confirm-exit" class="btn ghost">게임 종료</button></div></dialog>
+<dialog id="full-scores-dialog" aria-labelledby="full-scores-title"><h2 id="full-scores-title">전체 순위</h2><div id="full-scores-list"></div><button type="button" id="close-full-scores" class="btn">닫기</button></dialog><dialog id="preview-dialog" aria-label="게임 예시"><div id="preview-content"></div><button type="button" id="close-preview" class="btn">닫기</button></dialog><dialog id="exit-dialog" aria-labelledby="exit-title" aria-describedby="exit-description"><h2 id="exit-title">게임을 종료할까요?</h2><p id="exit-description">진행 중인 게임을 끝내고 참가자 설정으로 돌아갑니다. 현재 점수는 사라지고 이름과 연산 순서는 유지돼요.</p><div class="dialog-actions"><button type="button" id="continue-game" class="btn">계속 플레이</button><button type="button" id="confirm-exit" class="btn ghost">게임 종료</button></div></dialog>
 </main>
 <script>
 (() => {
@@ -141,6 +153,61 @@ body.completed .player,body.completed .player.active{padding:16px 4px}body.compl
   let phase = 'ready';
   let rowId = 0;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const compactView = window.matchMedia('(max-width: 700px), (orientation: landscape) and (max-height: 500px)');
+  let rosterPage = 0;
+  let scorePage = 0;
+  function scorePageSize() { return window.innerHeight <= 500 && window.innerWidth > window.innerHeight ? 1 : 2; }
+  function updateRosterPage() {
+    const rows = [...$('name-list').children];
+    const pages = Math.max(1, Math.ceil(rows.length / 2));
+    rosterPage = Math.min(rosterPage, pages - 1);
+    rows.forEach((row, index) => { row.hidden = compactView.matches && Math.floor(index / 2) !== rosterPage; });
+    $('roster-pager').hidden = !compactView.matches || pages <= 1;
+    $('roster-prev').disabled = rosterPage === 0;
+    $('roster-next').disabled = rosterPage >= pages - 1;
+    $('roster-page-label').textContent = `${rosterPage + 1} / ${pages}`;
+  }
+  $('roster-prev').addEventListener('click', () => { rosterPage--; updateRosterPage(); });
+  $('roster-next').addEventListener('click', () => { rosterPage++; updateRosterPage(); });
+  function updateScorePage() {
+    const rows = [...$('score-list').querySelectorAll('.player')];
+    const count = scorePageSize();
+    const pages = Math.max(1, Math.ceil(rows.length / count));
+    scorePage = Math.max(0, Math.min(scorePage, pages - 1));
+    rows.forEach((row, index) => { row.hidden = compactView.matches && Math.floor(index / count) !== scorePage; });
+    if (waitingHeading) waitingHeading.hidden = compactView.matches;
+    $('score-pager').hidden = !compactView.matches || pages <= 1;
+    $('score-prev').disabled = scorePage === 0;
+    $('score-next').disabled = scorePage >= pages - 1;
+    $('score-page-label').textContent = `${scorePage + 1} / ${pages}`;
+  }
+  $('score-prev').addEventListener('click', () => { scorePage--; updateScorePage(); });
+  $('score-next').addEventListener('click', () => { scorePage++; updateScorePage(); });
+  compactView.addEventListener('change', () => { updateRosterPage(); if (scoreRows.length) updateScorePage(); });
+  window.addEventListener('resize', () => { if (scoreRows.length) updateScorePage(); });
+  $('show-preview').addEventListener('click', () => {
+    const preview = document.querySelector('.table-preview').cloneNode(true);
+    preview.querySelectorAll('[id]').forEach(element => element.removeAttribute('id'));
+    $('preview-content').replaceChildren(preview);
+    $('preview-dialog').showModal();
+    $('close-preview').focus();
+  });
+  $('close-preview').addEventListener('click', () => $('preview-dialog').close());
+  $('score-full').addEventListener('click', () => {
+    const list = $('full-scores-list');
+    list.replaceChildren();
+    const { scored, waiting } = rankEntries();
+    [...scored, ...waiting].forEach(entry => {
+      const item = document.createElement('p');
+      const result = entry.value ? `${entry.rank}위 · ${format(entry.value)}점 · ${equation(entry.player.cards)}` : '아직 카드를 뽑지 않았어요';
+      item.textContent = `${entry.player.name}: ${result}`;
+      list.append(item);
+    });
+    $('full-scores-dialog').showModal();
+    $('close-full-scores').focus();
+  });
+  $('close-full-scores').addEventListener('click', () => $('full-scores-dialog').close());
+
   const operationNames = { '−': '빼기', '×': '곱하기', '+': '더하기', '÷': '나누기' };
   const operationSelects = operators.map((_, index) => $(`op-${index + 1}`));
 
@@ -204,6 +271,7 @@ body.completed .player,body.completed .player.active{padding:16px 4px}body.compl
     field.append(label, input);
     row.append(field, remove);
     $('name-list').append(row);
+    if (focus && compactView.matches) rosterPage = Math.floor(($('name-list').children.length - 1) / 2);
     updateNameLabels();
     if (focus) input.focus();
   }
@@ -216,6 +284,7 @@ body.completed .player,body.completed .player.active{padding:16px 4px}body.compl
       remove.setAttribute('aria-label', `참가자 ${index + 1} 삭제`);
       remove.hidden = rows.length <= 2;
     });
+    updateRosterPage();
   }
 
   $('add-person').addEventListener('click', () => addName('', true));
@@ -366,7 +435,7 @@ body.completed .player,body.completed .player.active{padding:16px 4px}body.compl
     const scale = Math.max(1, ...scored.map(entry => Math.abs(entry.value.n / entry.value.d)));
     const oldPositions = new Map();
     if (animateIndex >= 0 && !reducedMotion.matches) {
-      scoreRows.forEach(({ row }) => oldPositions.set(row, row.getBoundingClientRect().top));
+      scoreRows.forEach(({ row }) => { if (!row.hidden) oldPositions.set(row, row.getBoundingClientRect().top); });
     }
     const targetRows = [...scored.map(entry => scoreRows[entry.index].row),
       ...(waiting.length ? [waitingHeading] : []), ...waiting.map(entry => scoreRows[entry.index].row)];
@@ -419,9 +488,14 @@ body.completed .player,body.completed .player.active{padding:16px 4px}body.compl
         });
     }
     previousRanks = new Map(scored.map(entry => [entry.index, entry.rank]));
+    if (compactView.matches && animateIndex >= 0) {
+      const ordered = [...scored, ...waiting];
+      scorePage = Math.floor(ordered.findIndex(entry => entry.index === current) / scorePageSize());
+    }
+    updateScorePage();
     if (oldPositions.size) {
       scoreRows.forEach(({ row }) => {
-        const delta = oldPositions.get(row) - row.getBoundingClientRect().top;
+        const delta = row.hidden ? 0 : oldPositions.get(row) - row.getBoundingClientRect().top;
         if (delta && Number.isFinite(delta)) row.animate([{ transform: `translateY(${delta}px)` }, { transform: 'translateY(0)' }], { duration: 280, easing: 'ease-out' });
       });
     }
@@ -431,6 +505,10 @@ body.completed .player,body.completed .player.active{padding:16px 4px}body.compl
     drawn = false;
     phase = 'ready';
     const player = players[current];
+    if (compactView.matches) {
+      const ordered = rankEntries();
+      scorePage = Math.floor([...ordered.scored, ...ordered.waiting].findIndex(entry => entry.index === current) / scorePageSize());
+    }
     $('round-tag').textContent = `${round + 1} / 5 라운드`;
     $('turn-label').textContent = '차례';
     $('turn-name').textContent = `${player.name}님의 차례`;
@@ -453,6 +531,7 @@ body.completed .player,body.completed .player.active{padding:16px 4px}body.compl
     players = players.map(player => ({ name: player.name, cards: [] }));
     current = 0;
     round = 0;
+    scorePage = 0;
     $('setup').classList.add('hidden');
     document.body.classList.add('playing');
     $('game').classList.remove('hidden');
@@ -476,6 +555,8 @@ body.completed .player,body.completed .player.active{padding:16px 4px}body.compl
     const invalid = names.findIndex(name => !name || name.length > 40);
     if (invalid !== -1) {
       const input = inputs[invalid];
+      rosterPage = Math.floor(invalid / 2);
+      updateRosterPage();
       input.setAttribute('aria-invalid', 'true');
       $('error').textContent = `참가자 ${invalid + 1}의 이름을 입력해주세요. (40자 이내)`;
       input.focus();
@@ -576,7 +657,7 @@ body.completed .player,body.completed .player.active{padding:16px 4px}body.compl
       } else if (difference === 0) winners.push(player.name);
     }
     $('winner').textContent = winners.length > 1
-      ? `${winners.join(', ')} 공동 우승!`
+      ? (compactView.matches ? `${winners.length}명 공동 우승!` : `${winners.join(', ')} 공동 우승!`)
       : `${winners[0]}님 우승!`;
     $('winner-score').textContent = `최고 점수 ${format(best)}점 · 다섯 장의 승부가 끝났어요.`;
     document.body.classList.add('completed');
@@ -592,6 +673,7 @@ body.completed .player,body.completed .player.active{padding:16px 4px}body.compl
     document.body.classList.remove('playing', 'completed');
     $('setup').classList.remove('hidden');
     $('name-list').replaceChildren();
+    rosterPage = 0;
     players.forEach(player => addName(player.name));
     $('name-list').querySelector('input').focus();
   }
