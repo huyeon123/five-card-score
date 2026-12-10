@@ -116,6 +116,23 @@ body.completed .player,body.completed .player.active{padding:16px 4px}body.compl
 }
 
 @media(max-width:700px),(orientation:landscape) and (max-height:500px){body.playing .page{padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:calc(4px + env(safe-area-inset-bottom));padding-left:max(8px,env(safe-area-inset-left));padding-right:max(8px,env(safe-area-inset-right))}body:not(.playing) .top{padding-top:env(safe-area-inset-top)}}
+
+/* On phones the card and its action follow the same vertical reading order. */
+@media(max-width:700px),(orientation:landscape) and (max-height:500px){
+ body.playing .turn-panel{display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:0}
+ body.playing .turn-top{flex:0 0 auto;width:100%}
+ body.playing .card-area{flex:1 1 0;align-self:stretch;min-height:0;max-height:180px;padding:2px 0}
+ body.playing .card{width:auto;height:100%;max-height:160px;max-width:140px;aspect-ratio:2.5 / 3.4}
+ body.playing .card .number{font-size:clamp(45px,12vh,88px)}
+ body.playing .card.back .number,body.playing .card.negative .number{font-size:clamp(38px,9vh,68px)}
+ body.playing .turn-actions{display:flex;flex:0 0 auto;flex-direction:column;align-items:stretch;gap:4px;width:100%}
+ body.playing .turn-actions .hint{max-width:none;max-height:2.6em;font-size:12px;line-height:1.25;overflow:hidden}
+ body.playing .turn-actions .btn{width:100%;min-height:44px;padding:8px}
+}
+@media(orientation:landscape) and (max-height:500px) and (min-width:520px){
+ body.playing .card-area{max-height:160px}
+ body.playing .card{max-height:145px}
+}
 </style>
 </head>
 <body>
